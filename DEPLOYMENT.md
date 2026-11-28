@@ -26,3 +26,5 @@ Use Node 22 or 26 and run `npm ci`, then `bash scripts/check.sh`. It runs releas
 A publishing worktree sets QUALITY_BASE to its source commit parent and runs the same gate before its destination command. Native coverage profiles are fresh for each run; summaries live in .build/coverage/summary.json. Coverage scope and framework-dependent gaps are recorded in MEMORY.md. A green gate proves the exercised contracts, not the absence of every possible bug. Configure branch protection to require the Quality workflow before merging; that account-side setting is not configured by these local files.
 
 Version automation creates an immutable v<version> tag on the tested main push tip. Each destination creates its own checkpoint tag after it accepts the release.
+
+Keep tokens outside repository contents and history. Workflows may reference secret names such as `secrets.VSCE_TOKEN`. Enter values directly in the authorized secret store. For npm, use trusted publishing where configured. If a value enters public history, notify the owner with its location and provider so they can revoke and replace it.
