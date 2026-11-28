@@ -7,3 +7,5 @@ dist
 .DS_Store
 .claude
 OPTIMIZATION_SUMMARY.md
+
+coverage/

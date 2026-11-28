@@ -1,0 +1,4 @@
+#!/bin/sh
+# Merge commits use the same version metadata policy.
+set -eu
+exec .githooks/pre-commit

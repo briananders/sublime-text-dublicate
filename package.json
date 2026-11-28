@@ -2,7 +2,7 @@
   "name": "sublime-duplicate-text",
   "displayName": "Sublime Duplicate Text",
   "description": "Duplicate exactly what you have highlighted. Nothing extra.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "publisher": "brian-anders",
   "repository": {
     "type": "git",
@@ -41,26 +41,37 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile",
+    "pretest": "npm run compile && npm run test:runner && npm run test:unit",
     "test": "node ./out/test/runTest.js",
     "lint": "eslint src --ext ts",
     "lint:fix": "eslint src --ext ts --fix",
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
     "package": "vsce package",
-    "clean": "rm -rf out"
+    "clean": "rm -rf out",
+    "test:runner": "node --test scripts/test-runner.test.cjs",
+    "test:unit": "node --experimental-test-coverage --test-coverage-include=\"out/extension.js\" --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test scripts/extension-contract.test.cjs"
   },
   "devDependencies": {
     "@types/mocha": "^10.x",
     "@types/node": "^20.x",
     "@types/vscode": "^1.74.0",
-    "@typescript-eslint/eslint-plugin": "^7.x",
-    "@typescript-eslint/parser": "^7.x",
-    "@vscode/test-electron": "^2.3.x",
-    "@vscode/vsce": "^2.x",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
     "eslint": "^8.x",
-    "mocha": "^10.x",
+    "mocha": "^12.0.3",
     "prettier": "^3.x",
     "typescript": "^5.x"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.1"
+    },
+    "mocha": {
+      "glob": "^14.0.2",
+      "minimatch": "^11.0.1"
+    }
   }
 }

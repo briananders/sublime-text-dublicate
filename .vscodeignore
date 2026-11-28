@@ -32,3 +32,9 @@ package-lock.json
 # Misc
 .DS_Store
 *.vsix
+
+# Release automation
+.githooks/**
+scripts/**
+.release.json
+VERSION
