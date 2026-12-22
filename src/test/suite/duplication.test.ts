@@ -51,6 +51,17 @@ suite('Duplication input and output contracts', () => {
     );
   });
 
+  test('duplicates each line once when empty cursors share a line', async () => {
+    assert.strictEqual(
+      await duplicateFixture('north\nsouth', [
+        new vscode.Selection(0, 1, 0, 1),
+        new vscode.Selection(0, 4, 0, 4),
+        new vscode.Selection(1, 2, 1, 2),
+      ]),
+      'north\nnorth\nsouth\nsouth'
+    );
+  });
+
   test('preserves CRLF line endings', async () => {
     assert.strictEqual(
       await duplicateFixture(

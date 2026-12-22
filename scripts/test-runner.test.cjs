@@ -74,3 +74,30 @@ test('legacy CommonJS entry point uses the compiled extension', () => {
   });
   assert.equal(legacyModule.exports, maintainedExports);
 });
+
+/** Query the installed packaging tool with the same ignore rules used for the VSIX. */
+function packagedFiles() {
+  const cli = path.resolve(__dirname, '../node_modules/@vscode/vsce/vsce');
+  const result = spawnSync(process.execPath, [cli, 'ls', '--no-dependencies'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout.trim().split(/\r?\n/);
+}
+
+// Inspect the publishing tool's actual inclusion list after compilation.
+test('ships the extension without test executables or source maps', () => {
+  const entries = packagedFiles();
+  assert.ok(entries.includes('out/extension.js'));
+  assert.deepEqual(entries.filter(name => name.startsWith('out/test/') || name.endsWith('.map')), []);
+});
+
+// The VSIX must carry the same license and ownership already declared to users.
+test('includes the declared license notice in the extension package', () => {
+  const root = path.resolve(__dirname, '..');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  assert.ok(packagedFiles().includes('LICENSE'));
+  const license = fs.readFileSync(path.join(root, 'LICENSE'), 'utf8');
+  assert.ok(license.startsWith(manifest.license + ' License'));
+  const notice = license.match(/^Copyright .+$/m);
+  assert.ok(notice && readme.includes(notice[0]));
+});

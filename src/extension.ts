@@ -16,13 +16,21 @@ interface DuplicationEdit {
 function planDuplicationEdits(editor: TextEditor): DuplicationEdit[] {
   let lineEnding = '\n';
   if (editor.document.eol === EndOfLine.CRLF) lineEnding = '\r\n';
-  return editor.selections.map((selection) => {
-    if (selection.isEmpty) {
-      const line = editor.document.lineAt(selection.start.line);
-      return { position: line.range.end, text: lineEnding + line.text };
+  const edits: DuplicationEdit[] = [];
+  const copiedLines = new Set<number>();
+  for (const selection of editor.selections) {
+    if (!selection.isEmpty) {
+      edits.push({ position: selection.start, text: editor.document.getText(selection) });
+      continue;
     }
-    return { position: selection.start, text: editor.document.getText(selection) };
-  });
+    // A column of carets can share a long line. Read and insert that line only once.
+    const lineNumber = selection.start.line;
+    if (copiedLines.has(lineNumber)) continue;
+    copiedLines.add(lineNumber);
+    const line = editor.document.lineAt(lineNumber);
+    edits.push({ position: line.range.end, text: lineEnding + line.text });
+  }
+  return edits;
 }
 
 /** Complete one undoable edit before the public command resolves, reporting rejected edits explicitly. */
