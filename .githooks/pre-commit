@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stamp and stage only version metadata for the pending commit.
+set -eu
+python3 scripts/check-source.py --staged
+python3 scripts/version.py --pending --stage

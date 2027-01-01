@@ -2,6 +2,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import Mocha from 'mocha';
 
+/** Enumerate compiled test modules recursively without pulling development sources into the host. */
 function getAllFiles(dirPath: string, arrayOfFiles: string[] = []): string[] {
   const files = fs.readdirSync(dirPath);
 
@@ -17,6 +18,7 @@ function getAllFiles(dirPath: string, arrayOfFiles: string[] = []): string[] {
   return arrayOfFiles;
 }
 
+/** Run every discovered test and propagate failures to the extension host process. */
 export function run(): Promise<void> {
   // Create the mocha test
   const mocha = new Mocha({

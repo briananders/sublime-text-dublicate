@@ -32,3 +32,15 @@ package-lock.json
 # Misc
 .DS_Store
 *.vsix
+
+# Release automation
+.githooks/**
+scripts/**
+.release.json
+VERSION
+
+# Compiled test host and development files
+out/test/**
+**/*.map
+.nvmrc
+.prettierignore
