@@ -62,6 +62,27 @@ suite('Duplication input and output contracts', () => {
     );
   });
 
+  test('duplicates both the line and the selection when they share a line', async () => {
+    assert.strictEqual(
+      await duplicateFixture('red blue', [
+        new vscode.Selection(0, 1, 0, 1),
+        new vscode.Selection(0, 4, 0, 8),
+      ]),
+      'red blueblue\nred blue'
+    );
+  });
+
+  // Both copies insert at the end of line 0, so only the edit order decides the result.
+  test('keeps cursor order when a line copy and a selection copy share a position', async () => {
+    assert.strictEqual(
+      await duplicateFixture('ab\ncd', [
+        new vscode.Selection(0, 0, 0, 0),
+        new vscode.Selection(0, 2, 1, 1),
+      ]),
+      'ab\nab\nc\ncd'
+    );
+  });
+
   test('preserves CRLF line endings', async () => {
     assert.strictEqual(
       await duplicateFixture(

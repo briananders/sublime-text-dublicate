@@ -95,7 +95,7 @@ for (const [error, expected] of [[new Error('editor closed'), 'editor closed'], 
   });
 }
 
-// Many carets in a long line must not multiply the same full-line allocation.
+// Empty cursors sharing a line must read and insert that line once, without dropping selections.
 test('coalesces empty cursors by line while retaining inline selections', async () => {
   const state = fixture({ crlf: true });
   const cursors = Array.from({ length: 4 }, (_, character) => ({

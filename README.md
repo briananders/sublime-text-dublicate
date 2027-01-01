@@ -83,4 +83,6 @@ Use Node 22 or 26 and run `npm ci`, then `bash scripts/check.sh`. It runs releas
 
 The command resolves after its editor edit completes. Selected text, reversed selections, Unicode, multiple cursors, empty lines and LF/CRLF documents retain their exact text semantics; the edit can be undone in one step. If the editor rejects or fails the edit, the command reports that failure without waiting for notification dismissal.
 
+The packaging checks in `npm run test:runner` fail if the VSIX would include compiled tests, source maps or any Markdown file other than this README.
+
 For offline checks after installing dependencies, run `npm run compile`, `npm run test:runner` and `npm run test:unit`. The full host suite needs a usable desktop session or Xvfb on Linux. It can download VS Code when a compatible installation is missing.
