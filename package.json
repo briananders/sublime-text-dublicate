@@ -2,7 +2,7 @@
   "name": "sublime-duplicate-text",
   "displayName": "Sublime Duplicate Text",
   "description": "Duplicate exactly what you have highlighted. Nothing extra.",
-  "version": "0.3.4",
+  "version": "0.3.7",
   "publisher": "brian-anders",
   "repository": {
     "type": "git",
@@ -70,7 +70,7 @@
       "minimatch": "^11.0.1"
     },
     "mocha": {
-      "glob": "^14.0.2",
+      "glob": "^15.0.14",
       "minimatch": "^11.0.1"
     }
   }

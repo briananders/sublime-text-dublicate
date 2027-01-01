@@ -50,7 +50,7 @@ function fixture({ active = true, success = true, error, empty = false, crlf = f
   extension.activate(context);
   assert.equal(context.subscriptions.length, 1);
   extension.deactivate();
-  return { execute: () => command(), inserts, errors };
+  return { execute: () => command(), inserts, errors, editor };
 }
 
 // No-editor calls are a defined no-op, including the lack of error notifications.
@@ -94,3 +94,21 @@ for (const [error, expected] of [[new Error('editor closed'), 'editor closed'], 
     assert.deepEqual(state.errors, [`Error duplicating text: ${expected}`]);
   });
 }
+
+// Empty cursors sharing a line must read and insert that line once, without dropping selections.
+test('coalesces empty cursors by line while retaining inline selections', async () => {
+  const state = fixture({ crlf: true });
+  const cursors = Array.from({ length: 4 }, (_, character) => ({
+    isEmpty: true, start: { line: 0, character },
+  }));
+  state.editor.selections.push(...cursors, { isEmpty: true, start: { line: 1, character: 0 } });
+  const reads = [];
+  state.editor.document.lineAt = (line) => {
+    reads.push(line);
+    return { text: 'line' + line, range: { end: { line, character: 5 } } };
+  };
+  await state.execute();
+  assert.deepEqual(reads, [0, 1]);
+  assert.deepEqual(state.inserts.map(edit => edit.text), ['selection', '\r\nline0', '\r\nline1']);
+  assert.deepEqual(state.errors, []);
+});
