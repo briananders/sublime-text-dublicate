@@ -18,3 +18,7 @@ The agent MUST run the repository quality gate and every affected downstream che
 Required checks are `npm run lint -- --max-warnings=0`, `npm run format:check`, `npm test`, `npm audit --audit-level=moderate`, `npm run package`, and the Python release-policy suite. Run `python3 -B -m unittest discover -s scripts/release-tests -v` for release policy.
 
 Agents MUST keep credential values out of Git, including source files, fixtures, documentation, configuration, archives and commit messages. Supply credentials through the publisher’s trusted identity integration or an encrypted secret store. Examples MUST use empty values or clearly named placeholders. When a suspected credential appears in a public revision, report the repository, commit, path, line and credential type privately to the owner. Omit the value from all output. The owner must be able to revoke and replace an exposed credential even if a later commit removed it.
+
+## Pull request review
+
+Use this guide when reviewing a pull request. Check code quality, bugs, performance, security and test coverage. The Claude workflow posts its review as a pull request comment with `gh pr comment`. Verify that the comment appears when checking the review setup.
