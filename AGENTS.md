@@ -10,7 +10,7 @@ Sublime Duplicate Text is a VS Code extension with one command, `sublime-duplica
 | `extension.js` | Legacy import path that re-exports `out/extension.js`. Put no logic here. |
 | `src/test/` | VS Code host tests. `runTest.ts` starts a temporary profile. |
 | `scripts/extension-contract.test.cjs` | Contract tests for the compiled command. |
-| `scripts/test-runner.test.cjs` | Tests for profile cleanup and the legacy import. |
+| `scripts/test-runner.test.cjs` | Tests for profile cleanup, legacy import and VSIX contents. |
 | `test/` | Older host tests that `npm test` does not run. |
 | `scripts/` | Release tools. Release-policy tests are in `scripts/release-tests/`. |
 | `.vscodeignore` | Controls what ships in the VSIX. |
@@ -35,7 +35,7 @@ npm run package                           # build the VSIX
 ## Invariants
 
 - Plan every insert from the original document, then apply them in one edit so undo takes one step.
-- Handle each selection separately. An empty cursor duplicates its whole line.
+- Duplicate a line once even when several cursors are on it. Handle each nonempty selection separately.
 - Preserve LF and CRLF line endings.
 - Report a rejected or failed edit to the user. Do nothing when there is no active editor.
 - `out/extension.js` must keep 100% line, branch and function coverage.
